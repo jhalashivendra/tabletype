@@ -1,6 +1,6 @@
 # TableType 0.5 for Mac
 
-TableType suggests English words from finger movements on a bare desk. Use **Tap** with **Predict English words** enabled. Start each camera session by typing **hey, how are you?** once. The app learns your reach, keeps a fixed US Mac QWERTY reference and reads the last two seconds of motion as you type. It runs locally without an account or subscription.
+Type on a bare desk or use one hand as a trackpad. TableType uses your camera and Apple Vision to track finger movements. In typing mode it uses the last two seconds of motion to suggest English words. Everything runs locally without an account or subscription.
 
 **Start in Practice.** Camera typing is experimental. A single camera can lose sight of a finger or confuse a reach with a tap. Check suggestions before using the app for real text.
 
@@ -8,9 +8,21 @@ TableType suggests English words from finger movements on a bare desk. Use **Tap
 
 Choose **Trackpad** in the toolbar to [move, click, drag and scroll with one hand](Trackpad.md). Trackpad Practice keeps the Mac pointer still until you choose **Control Mac**.
 
+## Build and open the app
+
+Use an Apple silicon Mac running macOS 14 or later with the Swift command-line tools and a camera that can see your hands and desk. Quit any running copy of TableType before rebuilding.
+
+```sh
+git clone https://github.com/jhalashivendra/tabletype.git
+cd tabletype
+./build.sh && open TableType.app
+```
+
+The build creates a locally signed app in the project folder. You can try **Practice** with camera access alone.
+
 ## Start typing
 
-1. If you have a previous version open, quit it with **⌘Q**. Open **TableType.app**. Check for **0.5** next to the name in the window or menu bar.
+1. Choose **Tap** with **Predict English words** enabled. TableType uses a US Mac QWERTY layout.
 2. Choose **Practice** and **Start camera**. Grant Camera access when macOS asks. Make sure the camera can see your fingertips, knuckles and the desk. If needed, change the screen angle or select another camera in the toolbar settings.
 3. Rest both hands in view until the phrase brightens. Type **hey, how are you?** naturally on your desk, including the comma and spaces. Tap a thumb for each space. For the question mark, tap where **/** would be. Shift is optional. The progress bar estimates how much of the phrase matched. No setup text is inserted anywhere.
 4. Wait for **Reading motion**. If the final tap was missed, choose **Finish** when available. If there were too few matches, choose **Try again** and type the phrase again. Keep your hands visible. The colored trails show recent movement and the frame counter shows how much history is available. Watch the highlighted suggestion as you type. It can change after you lift your fingers. Tap a thumb to accept it and add a space, or click a spelling.
@@ -59,17 +71,16 @@ The [SymSpell frequency dictionaries](https://github.com/wolfgarbe/SymSpell#freq
 
 Camera, microphone and system typing start off. TableType saves settings such as the selected camera, tap sensitivity and input method. It does not record camera or microphone input or upload typing. Practice text remains in memory until cleared or the app quits. The clipboard is written only when you click Copy. The app registers one global shortcut. It checks destination identity and editability without reading field contents. Changing apps while typing outside Practice discards an unfinished word. The destination app handles delivered text according to its own settings.
 
-## Build and verify
+## Tests and replay
 
-This locally signed app targets Apple Silicon and macOS 14 or later. Rebuilding requires the Swift command line tools. Quit TableType before replacing the app.
+Run the typing and trackpad checks from the project directory.
 
 ```sh
 ./test.sh --repeat
 ./test-trackpad.sh
-./build.sh
 ```
 
-The build stages and verifies a new app before moving the old bundle into the build directory. The test suite uses simulated landmarks, taps, timing, typing errors and mock output. The optional UI test uses `./preview.sh` followed by `build/preview`. The video replay tool can compare a short local clip with known text without opening live devices or typing into an app.
+The test suite uses simulated landmarks, taps, timing, typing errors and mock output. The optional UI test uses `./preview.sh` followed by `build/preview`. The video replay tool can compare a short local clip with known text without opening live devices or typing into an app.
 
 ```sh
 ./replay.sh --help
