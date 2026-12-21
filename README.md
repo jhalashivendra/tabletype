@@ -1,6 +1,6 @@
 # TableType 0.5 for Mac
 
-Type on a bare desk or use one hand as a trackpad. TableType uses your camera and Apple Vision to track finger movements. In typing mode it uses the last two seconds of motion to suggest English words. Everything runs locally without an account or subscription.
+TableType uses your computer’s camera to track your fingers as you tap on a bare desk. It suggests English words as you type. Everything runs on your computer without an account or subscription.
 
 **Start in Practice.** Camera typing is experimental. A single camera can lose sight of a finger or confuse a reach with a tap. Check suggestions before using the app for real text.
 
@@ -59,7 +59,7 @@ Command, Control and fn indicate the Mac positions and never issue system shortc
 
 ## How it works
 
-Apple Vision tracks the visible joints of both hands. The starting pose provides a temporary coordinate system. A single tap cannot lock the layout. TableType fits the position, rotation and spacing to the whole setup sequence, allowing missed and extra contacts. It needs at least 15 observations and 12 consistent matches across all four words. Automatic completion requires a matching final question mark. The setup also teaches a neutral hand position and finger preferences for the session.
+TableType tracks the joints it can see in both hands using images from your camera. The starting pose provides a temporary coordinate system. A single tap cannot lock the layout. TableType fits the position, rotation and spacing to the whole setup sequence, allowing missed and extra contacts. It needs at least 15 observations and 12 consistent matches across all four words. Automatic completion requires a matching final question mark. The setup also teaches a neutral hand position and finger preferences for the session.
 
 In predictive Tap mode, the app keeps a rolling two-second history of joint coordinates from every frame that reaches the recognizer. If fingertips jitter but the last finger joints stay clear, it uses those joints to suppress small tracking errors. It increases tap sensitivity only with enough steady frames. It uses motion shared by neighboring fingers to estimate hand drift. It compares individual reaches, bending, release and the path from one contact to the next. A weak movement between two taps can support a missing letter in a likely word. It cannot create output by itself. Later frames can revise uncommitted suggestions. Accepted words stay as entered. Optional sound timing estimates the delay between microphone and camera from recent stops.
 
